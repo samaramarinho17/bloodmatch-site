@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== estilos só desta página ===== */
+.sobre-hero{padding:64px 0 20px;text-align:center}
+.sobre-hero .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--brand);font-weight:800}
+.sobre-hero h1{font-size:clamp(28px,4.5vw,44px);margin:10px 0 8px}
+.sobre-hero p{color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.grid-3{grid-template-columns:1fr}}
+.card-in{padding:18px}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;color:var(--brand);font-size:22px;margin-bottom:10px}
+/* Linha do tempo */
+.timeline{position:relative;margin:10px 0}
+.timeline::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--line)}
+.step{display:grid;grid-template-columns:52px 1fr;gap:12px;margin-bottom:16px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--brand);margin-top:8px}
+/* Impacto */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;text-align:center}
+.kpi .num{font-size:clamp(26px,4vw,36px);font-weight:900;color:#111827}
+.kpi .sub{color:#6b7280}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
+.section{padding:48px 0}
+.section .section__head h2{color:var(--brand)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span>BloodMatch IA</span></a>
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html" aria-current="page">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="sobre-hero">
+  <div class="container">
+    <span class="pill">Quem somos • propósito e impacto</span>
+    <h1>Conectamos doação com quem precisa — com tecnologia e carinho.</h1>
+    <p>O BloodMatch IA aproxima doadores, hemocentros e pacientes usando geolocalização,
+       compatibilidade e uma assistente acolhedora (Lily) para transformar intenção em vida salva.</p>
+  </div>
+</section>
+
+<!-- Missão, Visão, Valores -->
+<section class="section section--alt">
+  <div class="container">
+    <header class="section__head">
+      <h2>Nosso norte</h2>
+      <p>Clareza de propósito para decidir e construir melhor todos os dias.</p>
+    </header>
+
+    <div class="grid-3">
+      <div class="card"><div class="card-in">
+        <div class="icon">🎯</div>
+        <h3>Missão</h3>
+        <p>Tornar a doação de sangue simples, rápida e humana — conectando quem pode doar a quem precisa, na hora certa.</p>
+      </div></div>
+      <div class="card"><div class="card-in">
+        <div class="icon">🌟</div>
+        <h3>Visão</h3>
+        <p>Ser a plataforma de referência em compatibilidade e engajamento para hemocentros em todo o Brasil.</p>
+      </div></div>
+      <div class="card"><div class="card-in">
+        <div class="icon">💛</div>
+        <h3>Valores</h3>
+        <p>Acolhimento, transparência, responsabilidade com dados (LGPD), e impacto social acima de qualquer vaidade.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- História (linha do tempo) -->
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h2>Nossa história</h2>
+      <p>De um incômodo real para um produto em evolução contínua.</p>
+    </header>
+
+    <div class="timeline">
+      <div class="step">
+        <div><div class="dot"></div></div>
+        <div class="card"><div class="card-in">
+          <strong>2024 — Ideia & protótipo</strong>
+          <p>Nasce o conceito: alertas por proximidade e compatibilidade, com uma assistente gentil para guiar o doador.</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <div><div class="dot"></div></div>
+        <div class="card"><div class="card-in">
+          <strong>2025 — MVP e primeiras campanhas</strong>
+          <p>Mapa, cadastro de intenção, gamificação leve e parcerias iniciais com hemocentros.</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <div><div class="dot"></div></div>
+        <div class="card"><div class="card-in">
+          <strong>Próximos passos</strong>
+          <p>API para estoques, convites em rede (Doe e Convida) e Lily com conversas mais profundas e lembretes personalizados.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impacto (contadores) -->
+<section class="section section--alt">
+  <div class="container">
+    <header class="section__head">
+      <h2>Impacto até aqui</h2>
+      <p>Números simulados para demonstração — configuráveis ao integrar com os hemocentros.</p>
+    </header>
+    <div class="kpis">
+      <div class="kpi"><div class="num" data-count="3800">0</div><div class="sub">doações registradas</div></div>
+      <div class="kpi"><div class="num" data-count="9100">0</div><div class="sub">alertas enviados</div></div>
+      <div class="kpi"><div class="num" data-count="1200">0</div><div class="sub">cartões de impacto</div></div>
+      <div class="kpi"><div class="num" data-count="75">0</div><div class="sub">campanhas ativas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="section">
+  <div class="container" style="text-align:center">
+    <header class="section__head">
+      <h2>Vamos salvar vidas juntos?</h2>
+      <p>Se você é doador, instituição ou marca, tem um lugar com a gente.</p>
+    </header>
+    <div class="cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+      <a class="btn btn--ghost" href="campanhas.html">Conhecer campanhas</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="campanhas.html">Campanhas</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script>
+/* contadores de impacto */
+document.querySelectorAll('.num[data-count]').forEach(el=>{
+  const target = +el.dataset.count, dur = 1000, start = performance.now();
+  const step = now => {
+    const p = Math.min(1,(now-start)/dur);
+    el.textContent = Math.round(target*p).toLocaleString('pt-BR');
+    if(p<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+</script>
+</body>
+</html>

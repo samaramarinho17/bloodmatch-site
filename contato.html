@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+.page-contact .section__head h1{color:var(--brand)}
+.fab-whatsapp{
+  position:fixed; right:18px; bottom:18px; z-index:90;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:56px; height:56px; border-radius:999px;
+  background:#25D366; color:white; font-weight:900;
+  box-shadow:0 14px 30px rgba(37,211,102,.35);
+  text-decoration:none; font-size:24px;
+}
+.fab-whatsapp:hover{ transform:translateY(-1px); }
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="page-contact">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span>BloodMatch IA</span></a>
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="contato.html" aria-current="page">Contato</a>
+    </nav>
+    <div class="nav__cta"><a class="btn btn--brand" href="doacao.html">Quero doar</a></div>
+    <button class="nav__menu" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="campanhas.html">Campanhas</a>
+    <a href="doacao.html">Doação</a>
+    <a href="lily.html">Lily</a>
+    <a href="instituicoes.html">Instituições</a>
+    <a href="contato.html" aria-current="page">Contato</a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>Contato</h1>
+      <p>Entre em contato para parcerias, imprensa, dúvidas, voluntariado ou doação.</p>
+    </header>
+
+    <div class="card tilt">
+      <div class="card__in">
+        <form id="contact-form">
+          <div class="grid" style="grid-template-columns:1fr 1fr; gap:14px;">
+            <input id="cnome" class="field" placeholder="Seu nome" required>
+            <input id="cemail" class="field" type="email" placeholder="Seu email" required>
+          </div>
+          <select id="ccat" class="field" style="margin-top:14px;" required>
+            <option value="">Selecione o assunto</option>
+            <option>Parcerias</option>
+            <option>Imprensa</option>
+            <option>Voluntariado</option>
+            <option>Doação</option>
+            <option>Dúvidas gerais</option>
+          </select>
+          <textarea id="cmsg" class="field" rows="6" placeholder="Sua mensagem" style="margin-top:14px;"></textarea>
+
+          <div class="grid" style="grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+            <button class="btn btn--brand" type="submit">Enviar</button>
+            <a id="wa-btn" class="btn btn--ghost" target="_blank">Chamar no WhatsApp</a>
+          </div>
+
+          <div id="c-ok" style="display:none;margin-top:10px" class="card">
+            <div style="padding:12px">Recebemos sua mensagem 💜</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="doacao.html">Doação</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<!-- Botão flutuante de WhatsApp -->
+<a class="fab-whatsapp" aria-label="WhatsApp BloodMatch"
+   href="https://wa.me/5581981112424?text=Oi!%20Vim%20pelo%20site%20do%20BloodMatch%20e%20tenho%20uma%20d%C3%BAvida.%20Voc%C3%AAs%20podem%20me%20ajudar%3F"
+   target="_blank">💬</a>
+
+<script>
+/* menu mobile */
+const burger=document.querySelector('.nav__menu'), sheet=document.getElementById('sheet');
+if(burger) burger.addEventListener('click',()=> sheet.classList.toggle('open'));
+
+/* tilt nos cards */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+    el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform='none');
+});
+
+/* botão WhatsApp com mensagem personalizada */
+document.getElementById('wa-btn').addEventListener('click', e=>{
+  const nome = encodeURIComponent(document.getElementById('cnome').value.trim());
+  const assunto = encodeURIComponent(document.getElementById('ccat').value);
+  const msg = encodeURIComponent(document.getElementById('cmsg').value.trim());
+  const link = `https://wa.me/5581981112424?text=Oi,%20sou%20${nome}%20e%20gostaria%20de%20falar%20sobre%20${assunto}.%20${msg}`;
+  e.target.href = link;
+});
+
+/* envio do formulário */
+document.getElementById('contact-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const payload = {
+    name: document.getElementById('cnome').value.trim(),
+    email: document.getElementById('cemail').value.trim(),
+    category: document.getElementById('ccat').value,
+    message: document.getElementById('cmsg').value.trim(),
+  };
+  try{
+    await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    document.getElementById('c-ok').style.display='block';
+  }catch(err){
+    alert('Não foi possível enviar agora. Tente pelo WhatsApp.');
+  }
+});
+</script>
+
+</body>
+</html>

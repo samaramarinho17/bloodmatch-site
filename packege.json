@@ -1,0 +1,17 @@
+{
+  "name": "bloodmatch-site",
+  "version": "1.0.0",
+  "description": "BloodMatch IA — site fofo, profissional e funcional",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

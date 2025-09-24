@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloodMatch IA — Conecte sua doação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Raleway', sans-serif;
+      background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.82)), url('./Logo\ atualizada.png') no-repeat center center/cover;
+      overflow: hidden;
+      text-align: center;
+      scroll-behavior: smooth;
+    }
+
+    .capa-hero{
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Camada de blur separada (vidro) – não borra o canvas porque fica por baixo dele */
+    .blur-layer{
+      position:absolute; inset:0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      background-color: rgba(255,255,255,0.10);
+      z-index: 0;
+      pointer-events:none;
+    }
+
+    /* Canvas de partículas acima do blur e abaixo do conteúdo */
+    #particles{
+      position: absolute;
+      inset: 0;
+      z-index: 1;              /* acima do blur */
+      pointer-events: none;
+    }
+
+    .capa-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      /* tiramos o backdrop-filter daqui pra não borrar as partículas */
+      padding: 2rem;
+      border-radius: 20px;
+      animation: fadeIn 2s ease-in-out;
+      position: relative;
+      z-index: 2;              /* acima do canvas */
+      /* mantém um leve fundo translúcido pra “caixa” */
+      background-color: rgba(255,255,255,0.08);
+    }
+
+    .capa-container img{
+      width: 180px; height: 180px; object-fit: contain;
+      border-radius: 20px; border: 2px solid #ffffff; background:#fff;
+      margin-bottom: 1.5rem; box-shadow: 0 0 25px rgba(0,0,0,0.25);
+    }
+
+    .capa-container h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: #000000; /* título preto */
+      animation: pulse 2.5s infinite;
+    }
+
+    .capa-container p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 700px;
+      color: #000000; /* descrição preta */
+    }
+
+    .btn-capa {
+      background-color: #af133a;
+      color: #ffffff;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s;
+      animation: pulse 2s infinite;
+    }
+    .btn-capa:hover {
+      background-color: #e65a79;
+      color: #ffffff;
+      box-shadow: 0 0 20px #fdfdfd;
+      transform: scale(1.08);
+    }
+
+    @keyframes fadeIn { from { opacity:0; transform: translateY(30px)} to { opacity:1; transform:none } }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+  </style>
+</head>
+
+<body>
+
+<section class="capa-hero">
+  <!-- vidro/blur abaixo do canvas -->
+  <div class="blur-layer" aria-hidden="true"></div>
+  <!-- partículas -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="capa-container">
+    <img src="./lily.png" alt="Lily sorrindo">
+    <h1>BloodMatch IA</h1>
+    <p>Conecte sua doação a quem mais precisa. Transparência, carinho e tecnologia a favor da vida.</p>
+    <a href="index.html" class="btn-capa">Entrar na Plataforma</a>
+  </div>
+</section>
+
+<!-- Partículas com suporte a tela retina (nítidas) -->
+<script>
+(function(){
+  const c = document.getElementById('particles');
+  const ctx = c.getContext('2d');
+  const parent = c.parentElement; // .capa-hero
+
+  function resize(){
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 3)); // limita pra não exagerar
+    const rect = parent.getBoundingClientRect();
+    // tamanho CSS
+    c.style.width  = rect.width + 'px';
+    c.style.height = rect.height + 'px';
+    // tamanho real do buffer
+    c.width  = Math.round(rect.width  * dpr);
+    c.height = Math.round(rect.height * dpr);
+    // desenhar em coordenadas de CSS
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    W = rect.width;
+    H = rect.height;
+  }
+
+  let W = 0, H = 0;
+  resize();
+  addEventListener('resize', resize, {passive:true});
+
+  const N = (innerWidth < 768) ? 45 : 80;
+  const dots = Array.from({length:N}, () => ({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: (Math.random()-.5)*0.6, vy: (Math.random()-.5)*0.6, r: Math.random()*2+0.6
+  }));
+
+  (function step(){
+    ctx.clearRect(0,0,W,H);
+
+    // linhas
+    for(let i=0;i<N;i++){
+      for(let j=i+1;j<N;j++){
+        const a=dots[i], b=dots[j];
+        const d=Math.hypot(a.x-b.x, a.y-b.y);
+        if(d<120){
+          ctx.globalAlpha=(120-d)/120*.15;
+          ctx.strokeStyle='#b0143a';
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // pontos
+    ctx.globalAlpha=0.9;
+    ctx.fillStyle='#b0143a';
+    dots.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    });
+
+    // volta alpha pro normal pra não vazar
+    ctx.globalAlpha=1;
+    requestAnimationFrame(step);
+  })();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como Funciona — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+.page-how .section__head h1{color:var(--brand)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{padding:20px;text-align:center}
+.step .dot{width:40px;height:40px;border-radius:999px;background:#fff;border:2px solid var(--brand);display:grid;place-items:center;font-weight:900;color:var(--brand);margin:0 auto 8px}
+.step strong{display:block;margin-bottom:4px;color:#111827}
+.step span{color:#6b7280;font-size:14px}
+.grid--3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card__in{padding:20px}
+.card.tilt{transition:transform .18s ease,box-shadow .18s ease}
+.card.tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.08)}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}.grid--3{grid-template-columns:1fr}}
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="page-how">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <img src="./Logo atualizada.png" alt="BloodMatch IA" class="brand__logo">
+      <span>BloodMatch IA</span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>Como Funciona</h1>
+      <p>Do cadastro à celebração, cada passo é pensado para ser simples, humano e recompensador.</p>
+    </header>
+
+    <div class="steps">
+      <div class="card step tilt"><div class="dot">1</div><strong>Cadastro</strong><span>Defina seu tipo sanguíneo e região.</span></div>
+      <div class="card step tilt"><div class="dot">2</div><strong>Alerta</strong><span>Receba notificação quando alguém compatível precisar.</span></div>
+      <div class="card step tilt"><div class="dot">3</div><strong>Agende</strong><span>Escolha o hemocentro e confirme.</span></div>
+      <div class="card step tilt"><div class="dot">4</div><strong>Impacto</strong><span>Ganhe medalhas, registre e compartilhe.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <header class="section__head">
+      <h2>Impacto e Recursos</h2>
+      <p>Além de salvar vidas, o BloodMatch oferece ferramentas para engajar e ampliar a rede de doadores.</p>
+    </header>
+
+    <div class="grid--3">
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Mapas</div>
+        <p class="small">Veja hemocentros e campanhas perto de você em tempo real.</p>
+      </div></div>
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Gamificação</div>
+        <p class="small">Desafios, medalhas e ranking saudável entre comunidades.</p>
+      </div></div>
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Cartão Digital</div>
+        <p class="small">Receba um cartão fofo e compartilhe seu ato nas redes sociais.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h2>Transparência e Segurança</h2>
+      <p>Respeitamos a LGPD, usamos criptografia e nunca compartilhamos dados sem consentimento.</p>
+    </header>
+
+    <div class="card tilt"><div class="card__in">
+      <p class="small">Todas as integrações com hospitais e hemocentros são feitas com autorização e garantem que os alertas sejam precisos. Você controla como e quando receber avisos, e pode pausar a qualquer momento.</p>
+    </div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="doacao.html">Doação</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script>
+/* menu mobile */
+const burger=document.querySelector('.nav__menu'), sheet=document.getElementById('sheet');
+if(burger) burger.addEventListener('click',()=> sheet.classList.toggle('open'));
+
+/* tilt nos cards */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+    el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform='none');
+});
+</script>
+
+</body>
+</html>

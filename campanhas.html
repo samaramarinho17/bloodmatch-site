@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campanhas — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* estilos só desta página */
+.page-campaigns .section__head h1{color:var(--brand);margin-bottom:6px}
+.grid{display:grid;gap:18px}
+.grid--2{grid-template-columns:1.1fr .9fr}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.card__in{padding:20px}
+.card.tilt{transition:transform .18s ease, box-shadow .18s ease}
+.card.tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.08)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.label{font-weight:800;margin-bottom:8px;color:#374151}
+.small{color:#6b7280;font-size:14px}
+kbd{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.progress{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.progress__bar{height:14px;background:linear-gradient(90deg,var(--brand),#e65a79)}
+.progress__text{margin-top:8px;color:#6b7280}
+@media (max-width:980px){ .grid--2{grid-template-columns:1fr} .grid--3{grid-template-columns:1fr} }
+</style>
+</head>
+
+<script src="js/particles.js" defer></script>
+
+
+<body class="page-campaigns">
+ <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <img src="./Logo atualizada.png" alt="BloodMatch IA" class="brand__logo">
+      <span>BloodMatch IA</span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>Campanhas</h1>
+      <p>Convide amigos, participe do desafio do mês e registre o impacto da sua doação.</p>
+    </header>
+
+    <div class="grid grid--2">
+      <!-- ============ DOE E CONVIDA ============ -->
+      <div class="card tilt">
+        <div class="card__in">
+          <div class="label">Doe e Convida</div>
+          <p class="small">“Salvou uma vida? Convide alguém pra salvar também.” Gere seu link pessoal e compartilhe.</p>
+          <div class="row" style="margin-top:10px">
+            <input id="rname" class="field" placeholder="Seu nome" aria-label="Seu nome">
+            <button id="rbtn" class="btn btn--brand">Gerar meu link</button>
+          </div>
+          <div id="rbox" style="display:none;margin-top:10px">
+            <div class="small">Seu código: <strong id="rcode"></strong></div>
+            <div class="row" style="margin-top:8px">
+              <input id="rlink" class="field" readonly>
+              <button id="rcopy" class="btn btn--ghost" type="button">Copiar</button>
+            </div>
+            <div class="small" style="margin-top:8px">Dica: compartilhe com a frase: <kbd>“Ei, eu já sou doador BloodMatch. Vem salvar vidas comigo?”</kbd></div>
+          </div>
+          <div id="rerr" class="small" style="display:none;color:#b91c1c;margin-top:8px">Não consegui gerar agora. Tenta de novo 🙏</div>
+        </div>
+      </div>
+
+      <!-- ============ BLOODCHALLENGE ============ -->
+      <div class="card tilt">
+        <div class="card__in">
+          <div class="label">BloodChallenge do mês</div>
+          <p id="ch-desc" class="small">Missão 5 mil vidas — desafio do mês.</p>
+          <div class="progress" style="margin-top:8px"><div id="barra" class="progress__bar" style="width:20%"></div></div>
+          <div class="progress__text"><span id="progresso">1.200</span> / <span id="meta">5.000</span> doações</div>
+          <button id="tick" class="btn btn--ghost" style="margin-top:10px">Simular +50</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CARTÃO DO IMPACTO ============ -->
+    <div class="card tilt" style="margin-top:18px">
+      <div class="card__in">
+        <div class="label">Cartão do Impacto</div>
+        <p class="small">Depois de doar, gere um cartão fofo para postar nas redes.</p>
+        <div class="row" style="margin-top:10px">
+          <input id="cname" class="field" placeholder="Seu nome no cartão">
+          <input id="cdate" class="field" type="date">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <a id="copen" class="btn btn--brand" target="_blank" href="#">Abrir cartão</a>
+          <a id="cdown" class="btn btn--ghost" download="cartao-bloodmatch.svg" href="#">Baixar SVG</a>
+        </div>
+        <div class="small" style="margin-top:8px">Dica: some com a frase “Convidei um amigo no Doe e Convida!” 💖</div>
+      </div>
+    </div>
+
+    <!-- ============ DICAS RÁPIDAS / CARDS ============ -->
+    <div class="grid grid--3" style="margin-top:18px">
+      <div class="card tilt"><div class="card__in"><div class="label">Conquistas</div><p class="small">Ganhe medalhas por doação, convite e participação em desafios.</p></div></div>
+      <div class="card tilt"><div class="card__in"><div class="label">Ranking saudável</div><p class="small">Disputa do bem entre escolas, bairros e empresas. Reconhecimento > prêmio.</p></div></div>
+      <div class="card tilt"><div class="card__in"><div class="label">Transparência</div><p class="small">Mostramos metas, progresso e impacto coletivo em tempo real.</p></div></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="assets/logo.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="doacao.html">Doação</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script>
+/* menu mobile básico (usa classes do style.css) */
+const burger=document.querySelector('.nav__menu'), sheet=document.getElementById('sheet');
+if(burger&&sheet) burger.addEventListener('click',()=>sheet.classList.toggle('open'));
+
+/* tilt nos cards */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+    el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform='none');
+});
+
+/* ===== DOE E CONVIDA ===== */
+const $rname = document.getElementById('rname');
+const $rbtn  = document.getElementById('rbtn');
+const $rbox  = document.getElementById('rbox');
+const $rcode = document.getElementById('rcode');
+const $rlink = document.getElementById('rlink');
+const $rcopy = document.getElementById('rcopy');
+const $rerr  = document.getElementById('rerr');
+
+$rbtn.addEventListener('click', async ()=>{
+  $rerr.style.display='none';
+  const name = ($rname.value||'').trim();
+  if(!name){ $rname.focus(); return; }
+  try{
+    const r = await fetch('/api/referral',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+    const data = await r.json();
+    if(!data?.url) throw 0;
+    $rcode.textContent = data.code;
+    $rlink.value = data.url;
+    $rbox.style.display = 'block';
+  }catch(e){
+    // fallback visual se backend não estiver rodando
+    const code = btoa(name.toLowerCase()).replace(/=/g,'').slice(0,6);
+    const url  = location.origin + '/?ref=' + code;
+    $rcode.textContent = code;
+    $rlink.value = url;
+    $rbox.style.display = 'block';
+    $rerr.style.display = 'block';
+  }
+});
+
+$rcopy.addEventListener('click', ()=>{
+  $rlink.select(); document.execCommand('copy');
+  $rcopy.textContent = 'Copiado!';
+  setTimeout(()=> $rcopy.textContent='Copiar', 1600);
+});
+
+/* ===== BLOODCHALLENGE ===== */
+async function loadChallenge(){
+  try{
+    const r = await fetch('/api/challenge'); const c = await r.json();
+    document.getElementById('ch-desc').textContent = c.title || 'Desafio do mês';
+    document.getElementById('progresso').textContent = c.progress;
+    document.getElementById('meta').textContent = c.goal;
+    document.getElementById('barra').style.width = Math.min(100,(c.progress/c.goal)*100)+'%';
+  }catch(e){
+    // fallback padrão (demo)
+    const p=1200,g=5000;
+    document.getElementById('progresso').textContent = p;
+    document.getElementById('meta').textContent = g;
+    document.getElementById('barra').style.width = (p/g*100)+'%';
+  }
+}
+document.getElementById('tick').addEventListener('click', async ()=>{
+  try{
+    await fetch('/api/challenge/tick',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delta:50})});
+  }catch(e){}
+  loadChallenge();
+});
+loadChallenge();
+
+/* ===== CARTÃO DO IMPACTO ===== */
+const cname = document.getElementById('cname');
+const cdate = document.getElementById('cdate');
+const copen = document.getElementById('copen');
+const cdown = document.getElementById('cdown');
+
+function cardURL(){
+  const n = encodeURIComponent(cname.value || 'Doador(a)');
+  const d = encodeURIComponent(cdate.value || new Date().toISOString().slice(0,10).split('-').reverse().join('/'));
+  return `/api/card?name=${n}&date=${d}`;
+}
+function refreshCardLinks(){
+  const url = cardURL();
+  copen.href = url;
+  cdown.href = url;
+}
+cname.addEventListener('input', refreshCardLinks);
+cdate.addEventListener('input', refreshCardLinks);
+refreshCardLinks();
+</script>
+
+</body>
+</html>

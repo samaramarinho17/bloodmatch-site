@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.page-recursos .section__head h1{color:var(--brand)}
+.grid{display:grid;gap:18px}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.card__in{padding:20px}
+.card.tilt{transition:transform .18s ease, box-shadow .18s ease}
+.card.tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.08)}
+.badge{border:1px dashed var(--line); border-radius:10px; padding:6px 10px; background:#fff; color:#6b7280; font-weight:800; display:inline-block}
+.small{color:#6b7280;font-size:14px}
+@media(max-width:980px){.grid--3{grid-template-columns:1fr}}
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="page-recursos">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <img src="./Logo atualizada.png" alt="BloodMatch IA" class="brand__logo">
+      <span>BloodMatch IA</span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>Recursos do BloodMatch IA</h1>
+      <p>Ferramentas criadas para facilitar a doação, engajar novas pessoas e dar transparência ao impacto.</p>
+    </header>
+
+    <div class="grid grid--3">
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Compatibilidade inteligente</div>
+        <p class="small">Cruzamos tipo sanguíneo, urgência e proximidade para alertar quem pode ajudar mais rápido.</p>
+        <span class="badge">LGPD & Segurança</span>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Mapa de Instituições</div>
+        <p class="small">Localize hemocentros e hospitais parceiros. Clique e selecione direto no formulário.</p>
+        <a class="btn btn--ghost" href="doacao.html">Ver mapa</a>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Lily (assistente)</div>
+        <p class="small">Suporte emocional, dúvidas e lembretes no pré e pós-doação.</p>
+        <a class="btn btn--ghost" href="lily.html">Conversar com a Lily</a>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Doe e Convida</div>
+        <p class="small">Gere um link pessoal e chame amigos para doar. Recompensas saudáveis, sem pressão.</p>
+        <a class="btn btn--ghost" href="campanhas.html">Gerar link</a>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">BloodChallenge</div>
+        <p class="small">Metas mensais com ranking do bem entre escolas, bairros e empresas.</p>
+        <a class="btn btn--ghost" href="campanhas.html">Ver desafio</a>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Cartão do Impacto</div>
+        <p class="small">Depois de doar, gere seu cartão para celebrar e inspirar mais doações.</p>
+        <a class="btn btn--ghost" href="campanhas.html">Gerar cartão</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="doacao.html">Doação</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

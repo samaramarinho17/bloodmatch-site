@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily — Assistente do BloodMatch IA</title>
+<link rel="icon" href="./lily.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+.page-lily .section__head h1{color:var(--brand)}
+.chat-wrap{max-width:820px;margin:0 auto}
+.chat-card{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:start}
+.lily-avatar{width:100px;height:100px;border-radius:18px;border:1px solid var(--line);object-fit:cover;background:#fff;box-shadow:var(--shadow)}
+.chat-box{display:grid;grid-template-rows:auto 1fr auto;gap:10px;height:520px}
+.chat-log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto}
+.msg{display:flex;gap:10px;margin-bottom:10px}
+.msg .bubble{padding:10px 12px;border-radius:12px;border:1px solid var(--line);max-width:72ch}
+.msg.lily .bubble{background:#f7f6f4}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:#eef8ff;border-color:#cde0ff}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1}
+.suggest{display:flex;flex-wrap:wrap;gap:8px}
+.suggest button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-weight:800;cursor:pointer}
+.typing{display:none;color:#6b7280;font-size:14px}
+@media (max-width:720px){
+  .chat-card{grid-template-columns:1fr}
+  .lily-avatar{width:80px;height:80px;justify-self:center}
+  .chat-box{height:480px}
+}
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="page-lily">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span>BloodMatch IA</span></a>
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="lily.html" aria-current="page">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="contato.html">Contato</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+    <div class="nav__cta"><a class="btn btn--brand" href="doacao.html">Quero doar</a></div>
+    <button class="nav__menu" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="campanhas.html">Campanhas</a>
+    <a href="doacao.html">Doação</a>
+    <a href="lily.html" aria-current="page">Lily</a>
+    <a href="instituicoes.html">Instituições</a>
+    <a href="contato.html">Contato</a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container chat-wrap">
+    <header class="section__head">
+      <h1>Oi, eu sou a Lily 🌸</h1>
+      <p>Posso tirar dúvidas rápidas, orientar sobre prazos de doação e te guiar até um hemocentro.</p>
+    </header>
+
+    <div class="card" style="padding:18px">
+      <div class="chat-card">
+        <img id="lilyAvatar" class="lily-avatar" src="./lily.png" alt="Lily">
+        <div class="chat-box">
+          <div class="suggest">
+            <button data-q="Qual é o peso mínimo pra doar?">Peso mínimo</button>
+            <button data-q="De quanto em quanto tempo posso doar?">Frequência</button>
+            <button data-q="Como encontro um hemocentro perto?">Onde doar</button>
+            <button data-q="Como funciona o Doe e Convida?">Doe e Convida</button>
+            <button data-q="O que é o BloodChallenge?">BloodChallenge</button>
+          </div>
+
+          <div id="log" class="chat-log">
+            <div class="msg lily"><div class="bubble">Oi! 🌟 Eu posso te ajudar com regras de segurança, locais de doação e convites. O que você precisa agora?</div></div>
+          </div>
+
+          <div class="typing" id="typing">Lily está digitando…</div>
+
+          <div class="chat-input">
+            <input id="input" class="field" placeholder="Escreva sua mensagem…">
+            <button id="send" class="btn btn--brand">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dicas rápidas, mantendo o layout pequeno -->
+    <div class="grid--3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+      <div class="card tilt"><div class="card__in"><div class="label">Segurança</div><p class="small">Mulheres: a cada 90 dias; Homens: a cada 60 dias.</p></div></div>
+      <div class="card tilt"><div class="card__in"><div class="label">Hemocentros</div><p class="small">Veja o mapa em “Doação” para escolher a instituição.</p></div></div>
+      <div class="card tilt"><div class="card__in"><div class="label">Convites</div><p class="small">Gere seu link em “Campanhas” e convide quem você ama.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="doacao.html">Doação</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script>
+/* menu mobile */
+const burger=document.querySelector('.nav__menu'), sheet=document.getElementById('sheet');
+if(burger) burger.addEventListener('click',()=> sheet.classList.toggle('open'));
+
+/* troca para GIF se existir */
+(function(){
+  const el = document.getElementById('lilyAvatar');
+  fetch('assets/lily.gif',{method:'HEAD'}).then(r=>{ if(r.ok) el.src='assets/lily.gif'; }).catch(()=>{});
+})();
+
+/* tilt nos cards inferiores */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+    el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform='none');
+});
+
+/* chat */
+const log = document.getElementById('log');
+const input = document.getElementById('input');
+const send = document.getElementById('send');
+const typing = document.getElementById('typing');
+
+function addMsg(who, text){
+  const row = document.createElement('div');
+  row.className = 'msg ' + who;
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = text;
+  row.appendChild(b);
+  log.appendChild(row);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function askLily(message){
+  typing.style.display='block';
+  try{
+    const r = await fetch('/api/lily-chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({message})
+    });
+    const data = await r.json();
+    typing.style.display='none';
+    if(data?.reply){
+      addMsg('lily', data.reply);
+    }else{
+      throw 0;
+    }
+  }catch(e){
+    typing.style.display='none';
+    // fallback com respostas locais (se backend não estiver rodando)
+    const msg = message.toLowerCase();
+    let reply = "Posso te orientar nos prazos, locais e convites. Me diz o que você quer fazer agora? 💖";
+    if(/peso|min/.test(msg)) reply = "Pra doar com segurança, é preciso ter pelo menos 50 kg. 💪";
+    else if(/mulher|homem|frequ|tempo|intervalo/.test(msg)) reply = "Mulheres: 90 dias (até 3/ano). Homens: 60 dias (até 4/ano). Eu te lembro certinho! 📅";
+    else if(/onde doar|hemocentro|agend|marcar/.test(msg)) reply = "Olha a página Doação: tem mapa com instituições. Posso te acompanhar por lá! 📍";
+    else if(/convite|doe e convida|link|referral/.test(msg)) reply = "Em **Campanhas** você gera seu link do **Doe e Convida** e chama quem você gosta. ✨";
+    else if(/desafio|challenge|ranking/.test(msg)) reply = "Todo mês tem o **BloodChallenge** com meta coletiva e reconhecimento do bem. 👑";
+    addMsg('lily', reply);
+  }
+}
+
+send.addEventListener('click', ()=>{
+  const text = (input.value||'').trim();
+  if(!text) return;
+  addMsg('user', text);
+  input.value = '';
+  askLily(text);
+});
+
+input.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    send.click();
+  }
+});
+
+/* atalhos */
+document.querySelectorAll('[data-q]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const q = btn.getAttribute('data-q');
+    addMsg('user', q);
+    askLily(q);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloodMatch IA Conecte sua doação</title>
+<link rel="icon" href="./Logo atualizada.png">
+
+<!-- ===== PWA CONFIG ===== -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#b0143a">
+
+<!-- iOS Support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BloodMatch">
+<link rel="apple-touch-icon" href="./Logo atualizada.png">
+
+<!-- ===== STYLES ===== -->
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+.home{
+  --bg:#f7f6f4; --bg2:#ffffff; --text:#1f2430;
+  --brand:#b0143a; --accent:#f0b429; --muted:#485063cc;
+  --card:rgba(255,255,255,.92); --line:#ece7e2;
+  --shadow:0 18px 50px rgba(176,20,58,.15);
+}
+#particles{position:absolute; inset:0; z-index:0; pointer-events:none}
+.hero--home{position:relative; padding:110px 0 80px; overflow:hidden}
+.hero--home .container{position:relative; z-index:1}
+.hero__grid{display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center}
+
+/* Subtítulo pill */
+.subtitulo{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px; border:1px solid var(--line); border-radius:999px;
+  background:#fff; color:var(--brand); font-weight:800; font-size:1rem; margin-bottom:10px;
+}
+.hero h1{font-size:clamp(34px,5.2vw,58px); line-height:1.04; margin:12px 0 10px; color:#111827}
+.descricao{ color:var(--muted); font-size:1.1rem; max-width:550px; line-height:1.6; margin:0 0 18px }
+
+.hero__ctas{display:flex; gap:10px; flex-wrap:wrap}
+.hero__badges{display:flex; gap:10px; list-style:none; padding:0; margin:16px 0 0}
+.hero__badges li{background:#fff;border:1px solid var(--line);color:#4b5563;padding:6px 10px;border-radius:999px;font-weight:800}
+.lily-img{width:100%; max-width:520px; display:block; margin:auto; border-radius:24px; border:1px solid var(--line); box-shadow:var(--shadow); background:#fff}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+/* Instalar App Banner */
+.install-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 2px solid #b0143a;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(176, 20, 58, 0.2);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  max-width: 320px;
+  width: 90%;
+}
+.install-banner.show {
+  display: flex;
+}
+.install-banner img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.install-banner .text {
+  flex: 1;
+}
+.install-banner .text strong {
+  color: #b0143a;
+  font-size: 14px;
+}
+.install-banner .text span {
+  color: #6b7280;
+  font-size: 12px;
+}
+.install-banner .btn-install {
+  background: #b0143a;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.install-banner .btn-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #6b7280;
+}
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="home">
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <img src="./Logo atualizada.png" alt="BloodMatch IA" class="brand__logo">
+      <span>BloodMatch IA</span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ===== HERO com partículas ===== -->
+<section class="hero hero--home">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="container hero__grid">
+    <div class="reveal">
+      <p class="subtitulo">Plataforma de doação • segura e acolhedora</p>
+      <h1>Conecte sua doação a quem mais precisa</h1>
+      <p class="descricao">
+        O BloodMatch avisa quando há uma necessidade compatível perto de você,
+        ajuda a agendar, registra seu impacto e incentiva a convidar amigos —
+        tudo com transparência e carinho.
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+        <a class="btn btn--ghost" href="campanhas.html">Ver campanhas</a>
+      </div>
+      <ul class="hero__badges"><li>Compatibilidade inteligente</li><li>LGPD e segurança</li><li>Lily sempre por perto</li></ul>
+    </div>
+    <div class="reveal">
+      <img id="lilyHero" class="lily-img float" src="./lily sorrindo.jpg" alt="Lily sorrindo">
+    </div>
+  </div>
+</section>
+
+<!-- Banner de Instalação -->
+<div id="installBanner" class="install-banner">
+  <img src="./Logo atualizada.png" alt="BloodMatch">
+  <div class="text">
+    <strong>Instalar App</strong><br>
+    <span>Tenha o BloodMatch na tela inicial</span>
+  </div>
+  <button class="btn-install" id="installButton">Instalar</button>
+  <button class="btn-close" id="closeBanner">×</button>
+</div>
+
+<!-- Partículas -->
+<script>
+(function(){
+  const c = document.getElementById('particles');
+  const parent = c.parentElement;
+  function resize(){ c.width = parent.clientWidth; c.height = parent.clientHeight; }
+  resize(); addEventListener('resize', resize);
+
+  const ctx = c.getContext('2d');
+  const N = 80;
+  const dots = Array.from({length:N}, () => ({
+    x: Math.random()*c.width, y: Math.random()*c.height,
+    vx: (Math.random()-.5)*0.6, vy: (Math.random()-.5)*0.6, r: Math.random()*2+0.6
+  }));
+
+  (function step(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+      const a=dots[i],b=dots[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){ ctx.globalAlpha=(120-d)/120*.15; ctx.strokeStyle='#b0143a';
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    }
+    ctx.globalAlpha=.9;
+    dots.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>c.width) p.vx*=-1;
+      if(p.y<0||p.y>c.height) p.vy*=-1;
+      ctx.fillStyle='#b0143a'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(step);
+  })();
+})();
+</script>
+
+<script>
+// Tilt effect
+document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    const rx = ((y / r.height) - 0.5) * -6;
+    const ry = ((x / r.width) - 0.5) * 6;
+    el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = 'none');
+});
+
+// ===== PWA INSTALLATION =====
+let deferredPrompt;
+const installBanner = document.getElementById('installBanner');
+const installButton = document.getElementById('installButton');
+const closeBanner = document.getElementById('closeBanner');
+
+// Mostrar banner quando possível instalar
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  
+  // Mostrar banner após 3 segundos
+  setTimeout(() => {
+    if (deferredPrompt) {
+      installBanner.classList.add('show');
+    }
+  }, 3000);
+});
+
+// Instalar app
+installButton.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  
+  if (outcome === 'accepted') {
+    installBanner.classList.remove('show');
+    deferredPrompt = null;
+  }
+});
+
+// Fechar banner
+closeBanner.addEventListener('click', () => {
+  installBanner.classList.remove('show');
+});
+
+// Registrar Service Worker para funcionamento offline
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('Service Worker registrado com sucesso:', registration);
+      })
+      .catch(error => {
+        console.log('Falha ao registrar Service Worker:', error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>

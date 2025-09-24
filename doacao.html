@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doação — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+/* estilos só desta página */
+.page-donation .section__head h1{color:var(--brand)}
+.grid{display:grid;gap:18px}
+.grid--2{grid-template-columns:1.1fr .9fr}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.card__in{padding:20px}
+.card.tilt{transition:transform .18s ease, box-shadow .18s ease}
+.card.tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.08)}
+.map{height:420px;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.badge{border:1px dashed var(--line); border-radius:10px; padding:8px 10px; background:#fff; color:#6b7280; font-weight:800; display:inline-block}
+.small{color:#6b7280;font-size:14px}
+.label{font-weight:800;margin-bottom:8px;color:#374151}
+/* contraste em selects/opções */
+select.field, option{color:#111 !important; background:#fff !important}
+
+/* Marcador pulsante vermelho (demanda) */
+.pulse {
+  width: 16px; height: 16px; border-radius: 999px; background:#d90429;
+  box-shadow: 0 0 0 rgba(217,4,41,0.6); position: relative;
+}
+.pulse::after{
+  content:''; position:absolute; left:-6px; top:-6px; right:-6px; bottom:-6px;
+  border-radius:999px; box-shadow: 0 0 0 rgba(217,4,41,.45);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(217,4,41,.45); }
+  70%{ box-shadow: 0 0 0 14px rgba(217,4,41,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(217,4,41,0); }
+}
+
+/* Legenda do mapa */
+.legend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:#374151}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px;background:#d90429}
+.legend .urg{display:inline-block;margin-right:10px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.urg.alta{border-color:#d90429;color:#d90429}
+.urg.media{border-color:#f59e0b;color:#b45309}
+.urg.baixa{border-color:#10b981;color:#047857}
+
+@media (max-width:980px){
+  .grid--2{grid-template-columns:1fr}
+  .grid--3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="page-donation">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <img src="./Logo atualizada.png" alt="BloodMatch IA" class="brand__logo">
+      <span>BloodMatch IA</span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>Doação</h1>
+      <p>Cadastre sua intenção de doar ou, se você é instituição, encontre doadores (demo). O mapa abaixo mostra <strong>demandas simuladas</strong> por todo o Brasil — cada pontinho vermelho é alguém precisando de ajuda com o tipo sanguíneo indicado.</p>
+    </header>
+
+    <!-- Formulários lado a lado -->
+    <div id="acao" class="grid grid--2">
+      <!-- Quero doar -->
+      <form id="donation-form" class="card tilt">
+        <div class="card__in">
+          <div class="label">Quero doar</div>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <input id="dnome" class="field" placeholder="Seu nome" required>
+            <input id="demail" class="field" type="email" placeholder="Email" required>
+          </div>
+
+          <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:10px">
+            <select id="dtipo" class="field" required>
+              <option value="">Seu tipo sanguíneo</option>
+              <option>O-</option><option>O+</option><option>A-</option><option>A+</option>
+              <option>B-</option><option>B+</option><option>AB-</option><option>AB+</option>
+            </select>
+            <input id="dcidade" class="field" placeholder="Cidade (opcional)">
+          </div>
+
+          <!-- Instituição agora é opcional (o mapa desta página mostra demanda, não locais) -->
+          <select id="dinst" class="field" style="margin-top:10px">
+            <option value="">Instituição (opcional — escolha depois em “Instituições”)</option>
+            <option value="hp">Hospital Português — Recife</option>
+            <option value="hemo">Hemocentro Recife — Recife</option>
+          </select>
+
+          <button class="btn btn--brand" type="submit" style="margin-top:12px">Registrar intenção</button>
+
+          <div id="d-ok" style="display:none;margin-top:10px" class="card">
+            <div style="padding:12px"><strong>Prontinho!</strong> Recebemos sua intenção. Código: <span id="d-code"></span></div>
+          </div>
+          <div class="small" style="margin-top:8px">* Você pode escolher o hemocentro depois, na página <a href="instituicoes.html">Instituições</a>.</div>
+        </div>
+      </form>
+
+      <!-- Encontrar doador (demo para instituições) -->
+      <div class="card tilt">
+        <div class="card__in">
+          <div class="label">Encontrar doador (demo)</div>
+          <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+            <select id="ftipo" class="field">
+              <option value="">Tipo sanguíneo</option>
+              <option>O-</option><option>O+</option><option>A-</option><option>A+</option>
+              <option>B-</option><option>B+</option><option>AB-</option><option>AB+</option>
+            </select>
+            <input id="fcidade" class="field" placeholder="Cidade / Hospital">
+            <button id="fbuscar" class="btn btn--ghost">Buscar</button>
+          </div>
+          <div id="fresults" style="margin-top:10px"></div>
+          <div class="small" style="margin-top:8px">* Simulação visual para apresentação; não usamos dados reais.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa de DEMANDA (pontinhos vermelhos) -->
+    <div class="card tilt" style="margin-top:18px">
+      <div class="card__in">
+        <div class="grid" style="grid-template-columns:1fr auto auto;align-items:center;margin-bottom:10px;gap:10px">
+          <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <select id="filtro-tipo" class="field">
+              <option value="">Filtrar por tipo</option>
+              <option>O-</option><option>O+</option><option>A-</option><option>A+</option>
+              <option>B-</option><option>B+</option><option>AB-</option><option>AB+</option>
+            </select>
+            <select id="filtro-urgencia" class="field">
+              <option value="">Urgência</option>
+              <option value="alta">Alta</option>
+              <option value="media">Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+            <input id="filtro-local" class="field" placeholder="Estado/Cidade (ex: PE, Recife)">
+          </div>
+          <button id="aplicar-filtros" class="btn btn--ghost">Aplicar filtros</button>
+          <button id="simular-mais" class="btn btn--brand" title="Adicionar casos aleatórios">Simular +demanda</button>
+        </div>
+
+        <div id="map" class="map"></div>
+        <div class="small" style="margin-top:8px">
+          <span class="legend"><span class="dot"></span> Demanda ativa • 
+            <span class="urg alta">Alta</span>
+            <span class="urg media">Média</span>
+            <span class="urg baixa">Baixa</span>
+          </span>
+          <span id="count" style="margin-left:10px;color:#374151"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Impacto & Recursos -->
+<section class="section section--alt">
+  <div class="container">
+    <header class="section__head">
+      <h2>Impacto e Recursos</h2>
+      <p>Ferramentas para engajar, explicar a proposta e facilitar o acesso.</p>
+    </header>
+    <div class="grid grid--3">
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Cartão do Impacto</div>
+        <p class="small">Depois de doar, gere um cartão personalizado para compartilhar nas redes.</p>
+        <a class="btn btn--ghost" href="campanhas.html">Gerar meu cartão</a>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Doe e Convida</div>
+        <p class="small">Crie seu link de convite e chame amigos para salvar vidas com você.</p>
+        <a class="btn btn--ghost" href="campanhas.html">Gerar meu link</a>
+      </div></div>
+
+      <div class="card tilt"><div class="card__in">
+        <div class="label">Lembretes inteligentes</div>
+        <p class="small">Respeitamos os intervalos seguros: mulheres a cada 90 dias; homens a cada 60 dias.</p>
+        <span class="badge">Cuidados e LGPD</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="campanhas.html">Campanhas</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* menu mobile */
+const burger=document.querySelector('.nav__menu'), sheet=document.getElementById('sheet');
+if(burger) burger.addEventListener('click',()=> sheet.classList.toggle('open'));
+
+/* tilt nos cards */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+    el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform='none');
+});
+
+/* ====== Enviar "Quero doar" ====== */
+document.getElementById('donation-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const payload = {
+    name: document.getElementById('dnome').value.trim(),
+    email: document.getElementById('demail').value.trim(),
+    blood: document.getElementById('dtipo').value,
+    city: document.getElementById('dcidade').value.trim(),
+    institutionId: document.getElementById('dinst').value || null
+  };
+  try{
+    const r = await fetch('/api/donations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data = await r.json();
+    if(data?.code){
+      document.getElementById('d-code').textContent = data.code;
+      document.getElementById('d-ok').style.display='block';
+    }else{ throw 0; }
+  }catch(e){
+    const fake = "D"+Math.random().toString(36).slice(2,8).toUpperCase();
+    document.getElementById('d-code').textContent = fake;
+    document.getElementById('d-ok').style.display='block';
+  }
+});
+
+/* ====== Encontrar doador (demo) ====== */
+const fakeDB = [
+  {n:'Ana P.',t:'O-',d:'2 km',c:'Recife'},
+  {n:'Carlos M.',t:'O-',d:'6 km',c:'Recife'},
+  {n:'Julia S.',t:'A+',d:'3 km',c:'Natal'},
+  {n:'Rafael T.',t:'AB+',d:'9 km',c:'Maceió'},
+  {n:'Beatriz L.',t:'A-',d:'5 km',c:'Recife'}
+];
+document.getElementById('fbuscar').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const tipo = document.getElementById('ftipo').value;
+  const cidade = (document.getElementById('fcidade').value||"").toLowerCase();
+  const list = fakeDB.filter(p => (!tipo || p.t===tipo) && (!cidade || p.c.toLowerCase().includes(cidade)));
+  const box = document.getElementById('fresults'); box.innerHTML="";
+  if(!list.length){ box.innerHTML = "<div class='card' style='padding:12px'>Sem resultados pra esse filtro.</div>"; return; }
+  list.forEach(p=>{
+    const item = document.createElement('div');
+    item.className='card'; item.style.cssText='padding:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:12px';
+    item.innerHTML = `<div><strong>${p.n}</strong> — ${p.t} • ${p.d} • ${p.c}</div><a class="btn btn--ghost" href="contato.html">Entrar em contato</a>`;
+    box.appendChild(item);
+  });
+});
+
+/* ====== MAPA DE DEMANDA ====== */
+const map = L.map('map').setView([-14.235, -51.925], 4); // Brasil
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom: 18}).addTo(map);
+
+/* Fábrica de marcador pulsante */
+function pulseIcon(){
+  return L.divIcon({ className:'pulse', iconSize:[16,16] });
+}
+
+/* Base de demandas simuladas (alguns Estados-chave) */
+let DEMAND = [
+  {id:'r1', city:'Recife',    state:'PE', lat:-8.05,  lng:-34.9,  blood:'O-',  urgency:'alta'},
+  {id:'r2', city:'Olinda',    state:'PE', lat:-7.99,  lng:-34.85, blood:'A+',  urgency:'media'},
+  {id:'r3', city:'Caruaru',   state:'PE', lat:-8.28,  lng:-35.97, blood:'B+',  urgency:'baixa'},
+  {id:'r4', city:'Natal',     state:'RN', lat:-5.79,  lng:-35.21, blood:'AB+', urgency:'alta'},
+  {id:'r5', city:'Fortaleza', state:'CE', lat:-3.73,  lng:-38.54, blood:'A-',  urgency:'media'},
+  {id:'r6', city:'Salvador',  state:'BA', lat:-12.98, lng:-38.51, blood:'O+',  urgency:'alta'},
+  {id:'r7', city:'Maceió',    state:'AL', lat:-9.66,  lng:-35.71, blood:'AB-', urgency:'baixa'},
+  {id:'r8', city:'Aracaju',   state:'SE', lat:-10.91, lng:-37.07, blood:'B-',  urgency:'media'},
+  {id:'r9', city:'Rio',       state:'RJ', lat:-22.91, lng:-43.17, blood:'O-',  urgency:'alta'},
+  {id:'r10',city:'Niterói',   state:'RJ', lat:-22.88, lng:-43.10, blood:'A+',  urgency:'media'},
+  {id:'r11',city:'SP',        state:'SP', lat:-23.55, lng:-46.63, blood:'B+',  urgency:'alta'},
+  {id:'r12',city:'Campinas',  state:'SP', lat:-22.90, lng:-47.06, blood:'O+',  urgency:'media'},
+  {id:'r13',city:'BH',        state:'MG', lat:-19.92, lng:-43.94, blood:'A-',  urgency:'baixa'},
+  {id:'r14',city:'Curitiba',  state:'PR', lat:-25.43, lng:-49.27, blood:'AB+', urgency:'media'},
+  {id:'r15',city:'Porto Alegre',state:'RS', lat:-30.03, lng:-51.23, blood:'O-', urgency:'alta'},
+  {id:'r16',city:'Florianópolis',state:'SC',lat:-27.59, lng:-48.55, blood:'B-', urgency:'baixa'},
+  {id:'r17',city:'Manaus',    state:'AM', lat:-3.10,  lng:-60.02, blood:'A+',  urgency:'alta'},
+  {id:'r18',city:'Belém',     state:'PA', lat:-1.45,  lng:-48.49, blood:'O-',  urgency:'media'},
+  {id:'r19',city:'São Luís',  state:'MA', lat:-2.53,  lng:-44.30, blood:'AB-', urgency:'baixa'},
+  {id:'r20',city:'Goiânia',   state:'GO', lat:-16.68, lng:-49.25, blood:'A+',  urgency:'alta'}
+];
+
+/* Cria/atualiza marcadores conforme filtros */
+let markers = [];
+function clearMarkers(){ markers.forEach(m=>m.remove()); markers=[]; }
+
+function urgencyTag(urg){
+  const map = {alta:'<span class="urg alta">Alta</span>',
+               media:'<span class="urg media">Média</span>',
+               baixa:'<span class="urg baixa">Baixa</span>'};
+  return map[urg] || '';
+}
+
+function applyFilters(){
+  const tipo = document.getElementById('filtro-tipo').value;
+  const urg  = document.getElementById('filtro-urgencia').value;
+  const loc  = (document.getElementById('filtro-local').value||'').trim().toLowerCase();
+
+  clearMarkers();
+  let list = DEMAND.filter(p => (!tipo || p.blood===tipo)
+                             && (!urg || p.urgency===urg)
+                             && (!loc || p.state.toLowerCase().includes(loc) || p.city.toLowerCase().includes(loc)));
+
+  list.forEach(p=>{
+    const mk = L.marker([p.lat,p.lng], {icon:pulseIcon()})
+      .addTo(map)
+      .bindPopup(`<b>${p.city} / ${p.state}</b><br>Precisa de: <b>${p.blood}</b><br>Urgência: ${urgencyTag(p.urgency)}`);
+    markers.push(mk);
+  });
+
+  // ajusta visão se tiver poucos resultados
+  if(list.length === 1){
+    map.setView([list[0].lat, list[0].lng], 11, {animate:true});
+    markers[0].openPopup();
+  }else if(list.length > 1){
+    const g = new L.featureGroup(markers);
+    map.fitBounds(g.getBounds().pad(0.2));
+  }else{
+    map.setView([-14.235,-51.925], 4);
+  }
+
+  document.getElementById('count').textContent = `${list.length} demandas visíveis`;
+}
+document.getElementById('aplicar-filtros').onclick = applyFilters;
+
+/* Botão “Simular +demanda” (adiciona pontos aleatórios) */
+document.getElementById('simular-mais').onclick = ()=>{
+  const bloods = ['O-','O+','A-','A+','B-','B+','AB-','AB+'];
+  const urgList = ['alta','media','baixa'];
+  // áreas aleatórias no Brasil
+  const areas = [
+    {state:'PE', lat:-8.1,  lng:-35.0,  name:'PE'},
+    {state:'RJ', lat:-22.9, lng:-43.3,  name:'RJ'},
+    {state:'SP', lat:-23.5, lng:-46.6,  name:'SP'},
+    {state:'MG', lat:-19.9, lng:-43.9,  name:'MG'},
+    {state:'BA', lat:-12.9, lng:-38.5,  name:'BA'},
+    {state:'AM', lat:-3.1,  lng:-60.0,  name:'AM'},
+    {state:'PR', lat:-25.4, lng:-49.3,  name:'PR'},
+    {state:'CE', lat:-3.7,  lng:-38.5,  name:'CE'},
+    {state:'PA', lat:-1.45, lng:-48.49, name:'PA'},
+    {state:'RS', lat:-30.0, lng:-51.2,  name:'RS'}
+  ];
+
+  for(let i=0;i<6;i++){
+    const area = areas[Math.floor(Math.random()*areas.length)];
+    const jitterLat = (Math.random()-.5)*0.5;
+    const jitterLng = (Math.random()-.5)*0.5;
+    const blood = bloods[Math.floor(Math.random()*bloods.length)];
+    const urg = urgList[Math.floor(Math.random()*urgList.length)];
+    const id = 'rx'+Math.random().toString(36).slice(2,8);
+    DEMAND.push({
+      id, city:area.name, state:area.state,
+      lat: area.lat + jitterLat, lng: area.lng + jitterLng,
+      blood, urgency: urg
+    });
+  }
+  applyFilters();
+};
+
+list = [
+  {id:'hemope',      name:'Hemope Recife',  city:'Recife - PE',  lat:-8.0520, lng:-34.8970},
+  {id:'hemope-caru', name:'Hemope Caruaru', city:'Caruaru - PE', lat:-8.2845, lng:-35.9720},
+  {id:'hemorio',     name:'Hemorio',        city:'Rio de Janeiro - RJ', lat:-22.912, lng:-43.2}
+];
+
+
+/* inicializa marcadores */
+applyFilters();
+</script>
+
+</body>
+</html>

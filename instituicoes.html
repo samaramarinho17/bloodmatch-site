@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituições Parceiras — BloodMatch IA</title>
+<link rel="icon" href="./Logo atualizada.png">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+.page-inst .section__head h1{color:var(--brand)}
+.map{height:420px;border-radius:16px;border:1px solid var(--line);overflow:hidden;margin-bottom:20px}
+.partner-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.partner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.partner h3{margin:0;color:var(--brand)}
+.partner p{color:#4b5563;margin:0}
+.partner .actions{display:flex;gap:10px;flex-wrap:wrap}
+.partner .btn{padding:8px 12px;border-radius:10px}
+@media(max-width:980px){.partner-list{grid-template-columns:1fr}}
+</style>
+</head>
+<script src="js/particles.js" defer></script>
+
+<body class="page-inst">
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="index.html">
+      <img src="./Logo atualizada.png" alt="BloodMatch IA" class="brand__logo">
+      <span>BloodMatch IA</span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="campanhas.html">Campanhas</a>
+      <a href="doacao.html">Doação</a>
+      <a href="impacto.html">Impacto</a>
+      <a href="lily.html">Lily</a>
+      <a href="instituicoes.html">Instituições</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="lily.html">Falar com a Lily</a>
+      <a class="btn btn--brand" href="doacao.html">Quero doar</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>Instituições Parceiras</h1>
+      <p>Conheça os hospitais, hemocentros e clínicas que fazem parte da nossa rede de impacto.</p>
+    </header>
+
+    <!-- Mapa -->
+    <div id="map" class="map"></div>
+
+    <!-- Lista -->
+    <div class="partner-list" id="partnerList"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--sm"><img src="./Logo atualizada.png" class="brand__logo" alt=""><span style="font-weight:900">BloodMatch IA</span></div>
+    <div class="footer__links"><a href="doacao.html">Doação</a><a href="contato.html">Contato</a></div>
+    <div class="footer__copy">© 2025</div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* menu mobile */
+const burger=document.querySelector('.nav__menu'), sheet=document.getElementById('sheet');
+if(burger) burger.addEventListener('click',()=> sheet.classList.toggle('open'));
+
+/* dados fixos (pode depois puxar do backend /api/institutions) */
+const institutions = [
+  {
+    id: 'hp',
+    name: "Hospital Português",
+    city: "Recife - PE",
+    lat: -8.0610, lng: -34.9010,
+    desc: "Referência em saúde no Nordeste, parceiro em campanhas de doação."
+  },
+  {
+    id: 'hemo',
+    name: "Hemocentro Recife",
+    city: "Recife - PE",
+    lat: -8.0520, lng: -34.8970,
+    desc: "Unidade central de coleta e distribuição de sangue em Pernambuco."
+  }
+];
+
+/* mapa */
+const map = L.map('map').setView([-8.055, -34.90], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18}).addTo(map);
+
+/* cria marcadores e guarda referência para abrir o popup depois */
+const markerById = {};
+institutions.forEach(inst=>{
+  const mk = L.marker([inst.lat, inst.lng]).addTo(map)
+    .bindPopup(`<b>${inst.name}</b><br>${inst.city}`);
+  markerById[inst.id] = mk;
+});
+
+/* lista + botão "Ver no mapa" que centraliza e abre popup */
+const listEl = document.getElementById('partnerList');
+institutions.forEach(inst=>{
+  const card = document.createElement('div');
+  card.className = 'partner tilt';
+  card.innerHTML = `
+    <div>
+      <h3>${inst.name}</h3>
+      <p>${inst.city}</p>
+      <p class="small" style="margin-top:6px">${inst.desc}</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn--ghost" data-view="${inst.id}">Ver no mapa</button>
+      <a class="btn btn--brand" href="doacao.html">Quero doar aqui</a>
+    </div>
+  `;
+  listEl.appendChild(card);
+});
+
+/* handler dos botões "Ver no mapa" */
+listEl.addEventListener('click', (e)=>{
+  const id = e.target?.getAttribute?.('data-view');
+  if(!id) return;
+  const inst = institutions.find(x=>x.id===id);
+  const mk = markerById[id];
+  if(inst && mk){
+    map.setView([inst.lat, inst.lng], 16, {animate:true});
+    mk.openPopup();
+    // feedback visual rápido no card
+    e.target.closest('.partner').style.outline = '2px solid var(--brand)';
+    setTimeout(()=>{ e.target.closest('.partner').style.outline = 'none'; }, 1200);
+  }
+});
+
+/* tilt nos cards */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx=((y/r.height)-.5)*-6, ry=((x/r.width)-.5)*6;
+    el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=> el.style.transform='none');
+});
+</script>
+
+</body>
+</html>
